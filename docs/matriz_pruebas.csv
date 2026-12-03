@@ -1,0 +1,31 @@
+﻿Caso,Historia,Tipo,Objetivo,Resultado esperado,Método Selenium
+CP01,HU01,Camino feliz,Acceder con credenciales válidas,"Se abre el catálogo, la sesión persiste al recargar y cerrar sesión devuelve al login.",test_01_login_feliz
+CP02,HU01,Negativa,Rechazar una contraseña incorrecta,"Se informa el error, permanece el login y no se crea una sesión.",test_01_login_negativo
+CP03,HU01,Límites,Contraseña de siete caracteres frente al mínimo de ocho,Se rechaza la contraseña de siete caracteres y no se permite acceder sin sesión.,test_01_login_limites
+CP04,HU03,Camino feliz,Crear un producto válido,Cuaderno se registra con RD$150.25 y diez unidades; permanece al recargar.,test_02_crear_feliz
+CP05,HU03,Negativa,Rechazar un precio negativo al crear,Aparece el error de precio y no se incorpora ningún registro.,test_02_crear_negativo
+CP06,HU03,Límites,Crear con los máximos permitidos,"Acepta nombre de 100 caracteres, precio 9999999 y existencias 1000000; no admite un carácter 101.",test_02_crear_limites
+CP07,HU07,Camino feliz,Consultar y buscar por nombre con tildes,LÁPIZ encuentra Lápiz; Todos vuelve a mostrar los dos productos.,test_03_consultar_feliz
+CP08,HU07,Negativa,Buscar un nombre inexistente,Se muestran cero coincidencias y se conservan los dos registros originales.,test_03_consultar_negativo
+CP09,HU07,Límites,Buscar un nombre de cien caracteres,"Acepta la consulta de 100 caracteres, impide el carácter 101 y encuentra el nombre completo.",test_03_consultar_limites
+CP10,HU05,Camino feliz,Editar precio y existencias,El registro conserva su identificador y pasa a RD$175.50 y ocho unidades.,test_04_editar_feliz
+CP11,HU05,Negativa,Rechazar un precio con tres decimales al editar,Se informa el error y se conservan RD$150.25 y diez unidades.,test_04_editar_negativo
+CP12,HU05,Límites,Editar con los mínimos permitidos,"Acepta un nombre de un carácter, precio cero y existencias cero.",test_04_editar_limites
+CP13,HU06,Camino feliz,Confirmar la eliminación de un producto,Se elimina Cuaderno y se conserva el otro producto.,test_05_eliminar_feliz
+CP14,HU06,Negativa,Cancelar una eliminación solicitada,La eliminación se cancela y el producto permanece sin cambios.,test_05_eliminar_negativo
+CP15,HU06,Límites,Eliminar el último producto,"El listado queda vacío, el contador muestra cero y la pantalla permite crear otro producto.",test_05_eliminar_limites
+CP16,HU02,Camino feliz,Cerrar sesión y volver al login,La sesión desaparece y el catálogo queda protegido.,test_06_logout_happy
+CP17,HU02,Negativa,Impedir acceso después de cerrar sesión,Volver al catálogo requiere autenticarse de nuevo.,test_06_logout_negative
+CP18,HU02,Límites,Rechazar una sesión justo vencida,El vencimiento impide consultar el catálogo.,test_06_logout_boundary
+CP19,HU04,Camino feliz,Listar y filtrar una categoría,La categoría seleccionada solo muestra sus productos.,test_07_list_happy
+CP20,HU04,Negativa,Consultar inventario sin registros,"Se muestra un estado vacío comprensible, sin filas falsas.",test_07_list_negative
+CP21,HU04,Límites,Conservar un único producto al recargar,Un producto permanece visible y persistido en SQLite.,test_07_list_boundary
+CP22,HU08,Camino feliz,Registrar entrada de existencias,Una entrada de dos unidades cambia diez a doce y queda en el historial.,test_08_movement_happy
+CP23,HU08,Negativa,Rechazar una salida sin existencias suficientes,La salida de once unidades se rechaza y conserva diez.,test_08_movement_negative
+CP24,HU08,Límites,Alcanzar un millón de unidades,La última unidad permitida se acepta sin superar el máximo.,test_08_movement_boundary
+CP25,HU09,Camino feliz,Identificar productos por reponer,Un producto con tres unidades y mínimo cinco aparece en las alertas.,test_09_low_happy
+CP26,HU09,Negativa,Mostrar ausencia de alertas,Las existencias superiores al mínimo no producen alertas falsas.,test_09_low_negative
+CP27,HU09,Límites,Incluir igualdad con el mínimo,Cinco unidades con mínimo cinco requieren reposición.,test_09_low_boundary
+CP28,HU10,Camino feliz,Exportar inventario a CSV,El CSV contiene encabezados y todos los productos vigentes.,test_10_export_happy
+CP29,HU10,Negativa,Rechazar exportación vacía,No se genera un archivo vacío presentado como inventario válido.,test_10_export_negative
+CP30,HU10,Límites,"Escapar comas, comillas y fórmulas en CSV",Conserva tildes y comillas y neutraliza nombres que parecen fórmulas.,test_10_export_boundary

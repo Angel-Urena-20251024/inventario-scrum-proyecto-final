@@ -1,0 +1,250 @@
+[
+  {
+    "id": "HU01",
+    "title": "Autenticarse",
+    "epic": "E01",
+    "points": 3,
+    "persona": "Como administrador, quiero iniciar sesión para proteger los datos del inventario.",
+    "acceptance": [
+      "Las credenciales de demostración válidas abren el inventario.",
+      "La sesión persiste al recargar mientras no venza y su cookie es HttpOnly y SameSite=Strict."
+    ],
+    "rejection": [
+      "Rechazar credenciales incorrectas y mantener el formulario de acceso.",
+      "Rechazar usuario fuera de 5–30 caracteres o contraseña fuera de 8–64."
+    ],
+    "tests": [
+      "CP01",
+      "CP02",
+      "CP03"
+    ],
+    "assignee": "Ángel Javier Ureña Valenzuela",
+    "sprint": 1,
+    "jira_key": "INV-5",
+    "jira_url": "https://selenium-angel-20251024.atlassian.net/browse/INV-5"
+  },
+  {
+    "id": "HU02",
+    "title": "Cerrar y vencer sesiones",
+    "epic": "E01",
+    "points": 2,
+    "persona": "Como administrador, quiero terminar mi sesión para impedir accesos posteriores desde ese navegador.",
+    "acceptance": [
+      "Cerrar sesión vuelve al login y retira la cookie.",
+      "Una sesión de treinta minutos vencida impide consultar la página protegida."
+    ],
+    "rejection": [
+      "Una sesión cerrada no se reactiva al volver al catálogo.",
+      "No devolver información del inventario sin sesión válida."
+    ],
+    "tests": [
+      "CP16",
+      "CP17",
+      "CP18"
+    ],
+    "assignee": "Ángel Javier Ureña Valenzuela",
+    "sprint": 1,
+    "jira_key": "INV-6",
+    "jira_url": "https://selenium-angel-20251024.atlassian.net/browse/INV-6"
+  },
+  {
+    "id": "HU03",
+    "title": "Registrar productos clasificados",
+    "epic": "E02",
+    "points": 5,
+    "persona": "Como administrador, quiero registrar productos con categoría y mínimo para organizar su control.",
+    "acceptance": [
+      "Guardar nombre, precio, existencias, categoría y mínimo de reposición.",
+      "Nombre de 1–100 caracteres; precio 0–9999999 con dos decimales; existencias y mínimo enteros 0–1000000.",
+      "La creación con existencias iniciales deja un movimiento asociado."
+    ],
+    "rejection": [
+      "Rechazar nombres vacíos, valores fuera de rango o categoría ajena a las cuatro permitidas.",
+      "Un registro inválido no cambia productos ni movimientos."
+    ],
+    "tests": [
+      "CP04",
+      "CP05",
+      "CP06"
+    ],
+    "assignee": "Ángel Javier Ureña Valenzuela",
+    "sprint": 1,
+    "jira_key": "INV-7",
+    "jira_url": "https://selenium-angel-20251024.atlassian.net/browse/INV-7"
+  },
+  {
+    "id": "HU04",
+    "title": "Consultar inventario y categorías",
+    "epic": "E02",
+    "points": 3,
+    "persona": "Como administrador, quiero ver y filtrar los productos para conocer su disponibilidad.",
+    "acceptance": [
+      "Mostrar nombre, categoría, precio, existencias y acciones.",
+      "Filtrar por General, Papelería, Electrónica u Hogar.",
+      "Conservar los registros al recargar y volver a abrir conexiones SQLite."
+    ],
+    "rejection": [
+      "Un inventario sin registros muestra un estado vacío, sin productos ficticios.",
+      "No mostrar productos de otra categoría al aplicar un filtro."
+    ],
+    "tests": [
+      "CP19",
+      "CP20",
+      "CP21"
+    ],
+    "assignee": "Ángel Javier Ureña Valenzuela",
+    "sprint": 1,
+    "jira_key": "INV-8",
+    "jira_url": "https://selenium-angel-20251024.atlassian.net/browse/INV-8"
+  },
+  {
+    "id": "HU05",
+    "title": "Actualizar productos",
+    "epic": "E02",
+    "points": 5,
+    "persona": "Como administrador, quiero corregir datos sin duplicar el producto.",
+    "acceptance": [
+      "Editar precarga todos los datos y conserva el identificador.",
+      "Aplicar las mismas validaciones del registro.",
+      "Cambiar existencias por edición agrega al historial la diferencia con el stock anterior."
+    ],
+    "rejection": [
+      "Rechazar precios con tres decimales y conservar los datos anteriores.",
+      "Un identificador inexistente no crea un producto nuevo."
+    ],
+    "tests": [
+      "CP10",
+      "CP11",
+      "CP12"
+    ],
+    "assignee": "Ángel Javier Ureña Valenzuela",
+    "sprint": 1,
+    "jira_key": "INV-9",
+    "jira_url": "https://selenium-angel-20251024.atlassian.net/browse/INV-9"
+  },
+  {
+    "id": "HU06",
+    "title": "Eliminar con confirmación",
+    "epic": "E02",
+    "points": 3,
+    "persona": "Como administrador, quiero confirmar una eliminación para prevenir borrados accidentales.",
+    "acceptance": [
+      "Confirmar elimina solo el producto seleccionado.",
+      "Cancelar conserva el producto.",
+      "Se puede eliminar el último registro y continuar utilizando el formulario."
+    ],
+    "rejection": [
+      "Cancelar no altera ningún campo ni elimina datos.",
+      "El identificador de un producto inexistente no afecta a otros productos."
+    ],
+    "tests": [
+      "CP13",
+      "CP14",
+      "CP15"
+    ],
+    "assignee": "Ángel Javier Ureña Valenzuela",
+    "sprint": 1,
+    "jira_key": "INV-10",
+    "jira_url": "https://selenium-angel-20251024.atlassian.net/browse/INV-10"
+  },
+  {
+    "id": "HU07",
+    "title": "Buscar productos por nombre",
+    "epic": "E02",
+    "points": 3,
+    "persona": "Como administrador, quiero buscar por nombre para localizar productos rápidamente.",
+    "acceptance": [
+      "Buscar coincidencias parciales sin distinguir mayúsculas, incluidas letras acentuadas.",
+      "Admitir hasta cien caracteres y bloquear el carácter adicional.",
+      "Todos limpia la búsqueda, categoría y filtro de alertas."
+    ],
+    "rejection": [
+      "Una consulta sin coincidencias muestra cero resultados sin borrar datos.",
+      "La búsqueda no interpreta texto como instrucciones SQL; las tildes siguen siendo significativas."
+    ],
+    "tests": [
+      "CP07",
+      "CP08",
+      "CP09"
+    ],
+    "assignee": "Ángel Javier Ureña Valenzuela",
+    "sprint": 1,
+    "jira_key": "INV-11",
+    "jira_url": "https://selenium-angel-20251024.atlassian.net/browse/INV-11"
+  },
+  {
+    "id": "HU08",
+    "title": "Registrar entradas y salidas",
+    "epic": "E03",
+    "points": 8,
+    "persona": "Como administrador, quiero registrar movimientos con motivo para conocer los cambios de existencias.",
+    "acceptance": [
+      "Una cantidad positiva suma y una negativa resta existencias.",
+      "Registrar producto, diferencia, motivo y fecha UTC en una sola transacción.",
+      "Mostrar hasta cien movimientos recientes de productos vigentes."
+    ],
+    "rejection": [
+      "Rechazar cero, decimales, cantidades no enteras, motivo vacío o de más de ciento veinte caracteres.",
+      "Rechazar un resultado menor de cero o mayor de un millón sin agregar movimientos.",
+      "Dos salidas simultáneas no pueden dejar existencias negativas."
+    ],
+    "tests": [
+      "CP22",
+      "CP23",
+      "CP24"
+    ],
+    "assignee": "Ángel Javier Ureña Valenzuela",
+    "sprint": 2,
+    "jira_key": "INV-12",
+    "jira_url": "https://selenium-angel-20251024.atlassian.net/browse/INV-12"
+  },
+  {
+    "id": "HU09",
+    "title": "Detectar necesidades de reposición",
+    "epic": "E03",
+    "points": 3,
+    "persona": "Como administrador, quiero identificar productos con existencias bajas para planificar su reposición.",
+    "acceptance": [
+      "Marcar Reponer cuando las existencias sean menores o iguales al mínimo individual.",
+      "El botón Existencias bajas filtra el inventario y permite volver al listado."
+    ],
+    "rejection": [
+      "No mostrar alertas si las existencias superan el mínimo.",
+      "Si no hay alertas, mostrar un mensaje específico, sin modificar datos."
+    ],
+    "tests": [
+      "CP25",
+      "CP26",
+      "CP27"
+    ],
+    "assignee": "Ángel Javier Ureña Valenzuela",
+    "sprint": 2,
+    "jira_key": "INV-13",
+    "jira_url": "https://selenium-angel-20251024.atlassian.net/browse/INV-13"
+  },
+  {
+    "id": "HU10",
+    "title": "Exportar inventario",
+    "epic": "E04",
+    "points": 5,
+    "persona": "Como administrador, quiero descargar los productos vigentes en CSV para revisar sus datos en una hoja de cálculo.",
+    "acceptance": [
+      "Generar encabezados, ID, nombre, categoría, precio, existencias y mínimo de todos los productos vigentes.",
+      "La descarga usa UTF-8 y una vista previa permite comprobar el contenido.",
+      "Conservar comas, comillas y tildes y neutralizar nombres que puedan convertirse en fórmulas."
+    ],
+    "rejection": [
+      "Si no hay productos, informar que no se puede exportar.",
+      "Sin sesión no se puede obtener el CSV; la exportación no cambia registros."
+    ],
+    "tests": [
+      "CP28",
+      "CP29",
+      "CP30"
+    ],
+    "assignee": "Ángel Javier Ureña Valenzuela",
+    "sprint": 2,
+    "jira_key": "INV-14",
+    "jira_url": "https://selenium-angel-20251024.atlassian.net/browse/INV-14"
+  }
+]

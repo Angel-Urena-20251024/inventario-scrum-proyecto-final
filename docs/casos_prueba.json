@@ -1,0 +1,302 @@
+[
+  {
+    "id": "CP01",
+    "story": "HU01",
+    "kind": "Camino feliz",
+    "title": "Acceder con credenciales válidas",
+    "expected": "Se abre el catálogo, la sesión persiste al recargar y cerrar sesión devuelve al login.",
+    "method": "test_01_login_feliz",
+    "precondition": "Servidor y base SQLite temporales; sesión nueva por caso. Salvo los casos de login, el administrador está autenticado.",
+    "responsible": "Ángel Javier Ureña Valenzuela"
+  },
+  {
+    "id": "CP02",
+    "story": "HU01",
+    "kind": "Negativa",
+    "title": "Rechazar una contraseña incorrecta",
+    "expected": "Se informa el error, permanece el login y no se crea una sesión.",
+    "method": "test_01_login_negativo",
+    "precondition": "Servidor y base SQLite temporales; sesión nueva por caso. Salvo los casos de login, el administrador está autenticado.",
+    "responsible": "Ángel Javier Ureña Valenzuela"
+  },
+  {
+    "id": "CP03",
+    "story": "HU01",
+    "kind": "Límites",
+    "title": "Contraseña de siete caracteres frente al mínimo de ocho",
+    "expected": "Se rechaza la contraseña de siete caracteres y no se permite acceder sin sesión.",
+    "method": "test_01_login_limites",
+    "precondition": "Servidor y base SQLite temporales; sesión nueva por caso. Salvo los casos de login, el administrador está autenticado.",
+    "responsible": "Ángel Javier Ureña Valenzuela"
+  },
+  {
+    "id": "CP04",
+    "story": "HU03",
+    "kind": "Camino feliz",
+    "title": "Crear un producto válido",
+    "expected": "Cuaderno se registra con RD$150.25 y diez unidades; permanece al recargar.",
+    "method": "test_02_crear_feliz",
+    "precondition": "Servidor y base SQLite temporales; sesión nueva por caso. Salvo los casos de login, el administrador está autenticado.",
+    "responsible": "Ángel Javier Ureña Valenzuela"
+  },
+  {
+    "id": "CP05",
+    "story": "HU03",
+    "kind": "Negativa",
+    "title": "Rechazar un precio negativo al crear",
+    "expected": "Aparece el error de precio y no se incorpora ningún registro.",
+    "method": "test_02_crear_negativo",
+    "precondition": "Servidor y base SQLite temporales; sesión nueva por caso. Salvo los casos de login, el administrador está autenticado.",
+    "responsible": "Ángel Javier Ureña Valenzuela"
+  },
+  {
+    "id": "CP06",
+    "story": "HU03",
+    "kind": "Límites",
+    "title": "Crear con los máximos permitidos",
+    "expected": "Acepta nombre de 100 caracteres, precio 9999999 y existencias 1000000; no admite un carácter 101.",
+    "method": "test_02_crear_limites",
+    "precondition": "Servidor y base SQLite temporales; sesión nueva por caso. Salvo los casos de login, el administrador está autenticado.",
+    "responsible": "Ángel Javier Ureña Valenzuela"
+  },
+  {
+    "id": "CP07",
+    "story": "HU07",
+    "kind": "Camino feliz",
+    "title": "Consultar y buscar por nombre con tildes",
+    "expected": "LÁPIZ encuentra Lápiz; Todos vuelve a mostrar los dos productos.",
+    "method": "test_03_consultar_feliz",
+    "precondition": "Servidor y base SQLite temporales; sesión nueva por caso. Salvo los casos de login, el administrador está autenticado.",
+    "responsible": "Ángel Javier Ureña Valenzuela"
+  },
+  {
+    "id": "CP08",
+    "story": "HU07",
+    "kind": "Negativa",
+    "title": "Buscar un nombre inexistente",
+    "expected": "Se muestran cero coincidencias y se conservan los dos registros originales.",
+    "method": "test_03_consultar_negativo",
+    "precondition": "Servidor y base SQLite temporales; sesión nueva por caso. Salvo los casos de login, el administrador está autenticado.",
+    "responsible": "Ángel Javier Ureña Valenzuela"
+  },
+  {
+    "id": "CP09",
+    "story": "HU07",
+    "kind": "Límites",
+    "title": "Buscar un nombre de cien caracteres",
+    "expected": "Acepta la consulta de 100 caracteres, impide el carácter 101 y encuentra el nombre completo.",
+    "method": "test_03_consultar_limites",
+    "precondition": "Servidor y base SQLite temporales; sesión nueva por caso. Salvo los casos de login, el administrador está autenticado.",
+    "responsible": "Ángel Javier Ureña Valenzuela"
+  },
+  {
+    "id": "CP10",
+    "story": "HU05",
+    "kind": "Camino feliz",
+    "title": "Editar precio y existencias",
+    "expected": "El registro conserva su identificador y pasa a RD$175.50 y ocho unidades.",
+    "method": "test_04_editar_feliz",
+    "precondition": "Servidor y base SQLite temporales; sesión nueva por caso. Salvo los casos de login, el administrador está autenticado.",
+    "responsible": "Ángel Javier Ureña Valenzuela"
+  },
+  {
+    "id": "CP11",
+    "story": "HU05",
+    "kind": "Negativa",
+    "title": "Rechazar un precio con tres decimales al editar",
+    "expected": "Se informa el error y se conservan RD$150.25 y diez unidades.",
+    "method": "test_04_editar_negativo",
+    "precondition": "Servidor y base SQLite temporales; sesión nueva por caso. Salvo los casos de login, el administrador está autenticado.",
+    "responsible": "Ángel Javier Ureña Valenzuela"
+  },
+  {
+    "id": "CP12",
+    "story": "HU05",
+    "kind": "Límites",
+    "title": "Editar con los mínimos permitidos",
+    "expected": "Acepta un nombre de un carácter, precio cero y existencias cero.",
+    "method": "test_04_editar_limites",
+    "precondition": "Servidor y base SQLite temporales; sesión nueva por caso. Salvo los casos de login, el administrador está autenticado.",
+    "responsible": "Ángel Javier Ureña Valenzuela"
+  },
+  {
+    "id": "CP13",
+    "story": "HU06",
+    "kind": "Camino feliz",
+    "title": "Confirmar la eliminación de un producto",
+    "expected": "Se elimina Cuaderno y se conserva el otro producto.",
+    "method": "test_05_eliminar_feliz",
+    "precondition": "Servidor y base SQLite temporales; sesión nueva por caso. Salvo los casos de login, el administrador está autenticado.",
+    "responsible": "Ángel Javier Ureña Valenzuela"
+  },
+  {
+    "id": "CP14",
+    "story": "HU06",
+    "kind": "Negativa",
+    "title": "Cancelar una eliminación solicitada",
+    "expected": "La eliminación se cancela y el producto permanece sin cambios.",
+    "method": "test_05_eliminar_negativo",
+    "precondition": "Servidor y base SQLite temporales; sesión nueva por caso. Salvo los casos de login, el administrador está autenticado.",
+    "responsible": "Ángel Javier Ureña Valenzuela"
+  },
+  {
+    "id": "CP15",
+    "story": "HU06",
+    "kind": "Límites",
+    "title": "Eliminar el último producto",
+    "expected": "El listado queda vacío, el contador muestra cero y la pantalla permite crear otro producto.",
+    "method": "test_05_eliminar_limites",
+    "precondition": "Servidor y base SQLite temporales; sesión nueva por caso. Salvo los casos de login, el administrador está autenticado.",
+    "responsible": "Ángel Javier Ureña Valenzuela"
+  },
+  {
+    "id": "CP16",
+    "story": "HU02",
+    "kind": "Camino feliz",
+    "title": "Cerrar sesión y volver al login",
+    "expected": "La sesión desaparece y el catálogo queda protegido.",
+    "method": "test_06_logout_happy",
+    "precondition": "Servidor y base SQLite temporales; sesión nueva por caso. Salvo los casos de login, el administrador está autenticado.",
+    "responsible": "Ángel Javier Ureña Valenzuela"
+  },
+  {
+    "id": "CP17",
+    "story": "HU02",
+    "kind": "Negativa",
+    "title": "Impedir acceso después de cerrar sesión",
+    "expected": "Volver al catálogo requiere autenticarse de nuevo.",
+    "method": "test_06_logout_negative",
+    "precondition": "Servidor y base SQLite temporales; sesión nueva por caso. Salvo los casos de login, el administrador está autenticado.",
+    "responsible": "Ángel Javier Ureña Valenzuela"
+  },
+  {
+    "id": "CP18",
+    "story": "HU02",
+    "kind": "Límites",
+    "title": "Rechazar una sesión justo vencida",
+    "expected": "El vencimiento impide consultar el catálogo.",
+    "method": "test_06_logout_boundary",
+    "precondition": "Servidor y base SQLite temporales; sesión nueva por caso. Salvo los casos de login, el administrador está autenticado.",
+    "responsible": "Ángel Javier Ureña Valenzuela"
+  },
+  {
+    "id": "CP19",
+    "story": "HU04",
+    "kind": "Camino feliz",
+    "title": "Listar y filtrar una categoría",
+    "expected": "La categoría seleccionada solo muestra sus productos.",
+    "method": "test_07_list_happy",
+    "precondition": "Servidor y base SQLite temporales; sesión nueva por caso. Salvo los casos de login, el administrador está autenticado.",
+    "responsible": "Ángel Javier Ureña Valenzuela"
+  },
+  {
+    "id": "CP20",
+    "story": "HU04",
+    "kind": "Negativa",
+    "title": "Consultar inventario sin registros",
+    "expected": "Se muestra un estado vacío comprensible, sin filas falsas.",
+    "method": "test_07_list_negative",
+    "precondition": "Servidor y base SQLite temporales; sesión nueva por caso. Salvo los casos de login, el administrador está autenticado.",
+    "responsible": "Ángel Javier Ureña Valenzuela"
+  },
+  {
+    "id": "CP21",
+    "story": "HU04",
+    "kind": "Límites",
+    "title": "Conservar un único producto al recargar",
+    "expected": "Un producto permanece visible y persistido en SQLite.",
+    "method": "test_07_list_boundary",
+    "precondition": "Servidor y base SQLite temporales; sesión nueva por caso. Salvo los casos de login, el administrador está autenticado.",
+    "responsible": "Ángel Javier Ureña Valenzuela"
+  },
+  {
+    "id": "CP22",
+    "story": "HU08",
+    "kind": "Camino feliz",
+    "title": "Registrar entrada de existencias",
+    "expected": "Una entrada de dos unidades cambia diez a doce y queda en el historial.",
+    "method": "test_08_movement_happy",
+    "precondition": "Servidor y base SQLite temporales; sesión nueva por caso. Salvo los casos de login, el administrador está autenticado.",
+    "responsible": "Ángel Javier Ureña Valenzuela"
+  },
+  {
+    "id": "CP23",
+    "story": "HU08",
+    "kind": "Negativa",
+    "title": "Rechazar una salida sin existencias suficientes",
+    "expected": "La salida de once unidades se rechaza y conserva diez.",
+    "method": "test_08_movement_negative",
+    "precondition": "Servidor y base SQLite temporales; sesión nueva por caso. Salvo los casos de login, el administrador está autenticado.",
+    "responsible": "Ángel Javier Ureña Valenzuela"
+  },
+  {
+    "id": "CP24",
+    "story": "HU08",
+    "kind": "Límites",
+    "title": "Alcanzar un millón de unidades",
+    "expected": "La última unidad permitida se acepta sin superar el máximo.",
+    "method": "test_08_movement_boundary",
+    "precondition": "Servidor y base SQLite temporales; sesión nueva por caso. Salvo los casos de login, el administrador está autenticado.",
+    "responsible": "Ángel Javier Ureña Valenzuela"
+  },
+  {
+    "id": "CP25",
+    "story": "HU09",
+    "kind": "Camino feliz",
+    "title": "Identificar productos por reponer",
+    "expected": "Un producto con tres unidades y mínimo cinco aparece en las alertas.",
+    "method": "test_09_low_happy",
+    "precondition": "Servidor y base SQLite temporales; sesión nueva por caso. Salvo los casos de login, el administrador está autenticado.",
+    "responsible": "Ángel Javier Ureña Valenzuela"
+  },
+  {
+    "id": "CP26",
+    "story": "HU09",
+    "kind": "Negativa",
+    "title": "Mostrar ausencia de alertas",
+    "expected": "Las existencias superiores al mínimo no producen alertas falsas.",
+    "method": "test_09_low_negative",
+    "precondition": "Servidor y base SQLite temporales; sesión nueva por caso. Salvo los casos de login, el administrador está autenticado.",
+    "responsible": "Ángel Javier Ureña Valenzuela"
+  },
+  {
+    "id": "CP27",
+    "story": "HU09",
+    "kind": "Límites",
+    "title": "Incluir igualdad con el mínimo",
+    "expected": "Cinco unidades con mínimo cinco requieren reposición.",
+    "method": "test_09_low_boundary",
+    "precondition": "Servidor y base SQLite temporales; sesión nueva por caso. Salvo los casos de login, el administrador está autenticado.",
+    "responsible": "Ángel Javier Ureña Valenzuela"
+  },
+  {
+    "id": "CP28",
+    "story": "HU10",
+    "kind": "Camino feliz",
+    "title": "Exportar inventario a CSV",
+    "expected": "El CSV contiene encabezados y todos los productos vigentes.",
+    "method": "test_10_export_happy",
+    "precondition": "Servidor y base SQLite temporales; sesión nueva por caso. Salvo los casos de login, el administrador está autenticado.",
+    "responsible": "Ángel Javier Ureña Valenzuela"
+  },
+  {
+    "id": "CP29",
+    "story": "HU10",
+    "kind": "Negativa",
+    "title": "Rechazar exportación vacía",
+    "expected": "No se genera un archivo vacío presentado como inventario válido.",
+    "method": "test_10_export_negative",
+    "precondition": "Servidor y base SQLite temporales; sesión nueva por caso. Salvo los casos de login, el administrador está autenticado.",
+    "responsible": "Ángel Javier Ureña Valenzuela"
+  },
+  {
+    "id": "CP30",
+    "story": "HU10",
+    "kind": "Límites",
+    "title": "Escapar comas, comillas y fórmulas en CSV",
+    "expected": "Conserva tildes y comillas y neutraliza nombres que parecen fórmulas.",
+    "method": "test_10_export_boundary",
+    "precondition": "Servidor y base SQLite temporales; sesión nueva por caso. Salvo los casos de login, el administrador está autenticado.",
+    "responsible": "Ángel Javier Ureña Valenzuela"
+  }
+]

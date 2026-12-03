@@ -1,0 +1,159 @@
+﻿Issue Type,Summary,Description,Story Points,Labels
+Story,HU01 Autenticarse,"Como administrador, quiero iniciar sesión para proteger los datos del inventario.
+
+Criterios de aceptación:
+- Las credenciales de demostración válidas abren el inventario.
+- La sesión persiste al recargar mientras no venza y su cookie es HttpOnly y SameSite=Strict.
+
+Criterios de rechazo:
+- Rechazar credenciales incorrectas y mantener el formulario de acceso.
+- Rechazar usuario fuera de 5–30 caracteres o contraseña fuera de 8–64.
+
+Pruebas: CP01, CP02, CP03
+Puntos: 3
+Sprint previsto: 1
+Épica: E01
+Responsable: Ángel Javier Ureña Valenzuela",3,E01
+Story,HU02 Cerrar y vencer sesiones,"Como administrador, quiero terminar mi sesión para impedir accesos posteriores desde ese navegador.
+
+Criterios de aceptación:
+- Cerrar sesión vuelve al login y retira la cookie.
+- Una sesión de treinta minutos vencida impide consultar la página protegida.
+
+Criterios de rechazo:
+- Una sesión cerrada no se reactiva al volver al catálogo.
+- No devolver información del inventario sin sesión válida.
+
+Pruebas: CP16, CP17, CP18
+Puntos: 2
+Sprint previsto: 1
+Épica: E01
+Responsable: Ángel Javier Ureña Valenzuela",2,E01
+Story,HU03 Registrar productos clasificados,"Como administrador, quiero registrar productos con categoría y mínimo para organizar su control.
+
+Criterios de aceptación:
+- Guardar nombre, precio, existencias, categoría y mínimo de reposición.
+- Nombre de 1–100 caracteres; precio 0–9999999 con dos decimales; existencias y mínimo enteros 0–1000000.
+- La creación con existencias iniciales deja un movimiento asociado.
+
+Criterios de rechazo:
+- Rechazar nombres vacíos, valores fuera de rango o categoría ajena a las cuatro permitidas.
+- Un registro inválido no cambia productos ni movimientos.
+
+Pruebas: CP04, CP05, CP06
+Puntos: 5
+Sprint previsto: 1
+Épica: E02
+Responsable: Ángel Javier Ureña Valenzuela",5,E02
+Story,HU04 Consultar inventario y categorías,"Como administrador, quiero ver y filtrar los productos para conocer su disponibilidad.
+
+Criterios de aceptación:
+- Mostrar nombre, categoría, precio, existencias y acciones.
+- Filtrar por General, Papelería, Electrónica u Hogar.
+- Conservar los registros al recargar y volver a abrir conexiones SQLite.
+
+Criterios de rechazo:
+- Un inventario sin registros muestra un estado vacío, sin productos ficticios.
+- No mostrar productos de otra categoría al aplicar un filtro.
+
+Pruebas: CP19, CP20, CP21
+Puntos: 3
+Sprint previsto: 1
+Épica: E02
+Responsable: Ángel Javier Ureña Valenzuela",3,E02
+Story,HU05 Actualizar productos,"Como administrador, quiero corregir datos sin duplicar el producto.
+
+Criterios de aceptación:
+- Editar precarga todos los datos y conserva el identificador.
+- Aplicar las mismas validaciones del registro.
+- Cambiar existencias por edición agrega al historial la diferencia con el stock anterior.
+
+Criterios de rechazo:
+- Rechazar precios con tres decimales y conservar los datos anteriores.
+- Un identificador inexistente no crea un producto nuevo.
+
+Pruebas: CP10, CP11, CP12
+Puntos: 5
+Sprint previsto: 1
+Épica: E02
+Responsable: Ángel Javier Ureña Valenzuela",5,E02
+Story,HU06 Eliminar con confirmación,"Como administrador, quiero confirmar una eliminación para prevenir borrados accidentales.
+
+Criterios de aceptación:
+- Confirmar elimina solo el producto seleccionado.
+- Cancelar conserva el producto.
+- Se puede eliminar el último registro y continuar utilizando el formulario.
+
+Criterios de rechazo:
+- Cancelar no altera ningún campo ni elimina datos.
+- El identificador de un producto inexistente no afecta a otros productos.
+
+Pruebas: CP13, CP14, CP15
+Puntos: 3
+Sprint previsto: 1
+Épica: E02
+Responsable: Ángel Javier Ureña Valenzuela",3,E02
+Story,HU07 Buscar productos por nombre,"Como administrador, quiero buscar por nombre para localizar productos rápidamente.
+
+Criterios de aceptación:
+- Buscar coincidencias parciales sin distinguir mayúsculas, incluidas letras acentuadas.
+- Admitir hasta cien caracteres y bloquear el carácter adicional.
+- Todos limpia la búsqueda, categoría y filtro de alertas.
+
+Criterios de rechazo:
+- Una consulta sin coincidencias muestra cero resultados sin borrar datos.
+- La búsqueda no interpreta texto como instrucciones SQL; las tildes siguen siendo significativas.
+
+Pruebas: CP07, CP08, CP09
+Puntos: 3
+Sprint previsto: 1
+Épica: E02
+Responsable: Ángel Javier Ureña Valenzuela",3,E02
+Story,HU08 Registrar entradas y salidas,"Como administrador, quiero registrar movimientos con motivo para conocer los cambios de existencias.
+
+Criterios de aceptación:
+- Una cantidad positiva suma y una negativa resta existencias.
+- Registrar producto, diferencia, motivo y fecha UTC en una sola transacción.
+- Mostrar hasta cien movimientos recientes de productos vigentes.
+
+Criterios de rechazo:
+- Rechazar cero, decimales, cantidades no enteras, motivo vacío o de más de ciento veinte caracteres.
+- Rechazar un resultado menor de cero o mayor de un millón sin agregar movimientos.
+- Dos salidas simultáneas no pueden dejar existencias negativas.
+
+Pruebas: CP22, CP23, CP24
+Puntos: 8
+Sprint previsto: 2
+Épica: E03
+Responsable: Ángel Javier Ureña Valenzuela",8,E03
+Story,HU09 Detectar necesidades de reposición,"Como administrador, quiero identificar productos con existencias bajas para planificar su reposición.
+
+Criterios de aceptación:
+- Marcar Reponer cuando las existencias sean menores o iguales al mínimo individual.
+- El botón Existencias bajas filtra el inventario y permite volver al listado.
+
+Criterios de rechazo:
+- No mostrar alertas si las existencias superan el mínimo.
+- Si no hay alertas, mostrar un mensaje específico, sin modificar datos.
+
+Pruebas: CP25, CP26, CP27
+Puntos: 3
+Sprint previsto: 2
+Épica: E03
+Responsable: Ángel Javier Ureña Valenzuela",3,E03
+Story,HU10 Exportar inventario,"Como administrador, quiero descargar los productos vigentes en CSV para revisar sus datos en una hoja de cálculo.
+
+Criterios de aceptación:
+- Generar encabezados, ID, nombre, categoría, precio, existencias y mínimo de todos los productos vigentes.
+- La descarga usa UTF-8 y una vista previa permite comprobar el contenido.
+- Conservar comas, comillas y tildes y neutralizar nombres que puedan convertirse en fórmulas.
+
+Criterios de rechazo:
+- Si no hay productos, informar que no se puede exportar.
+- Sin sesión no se puede obtener el CSV; la exportación no cambia registros.
+
+Pruebas: CP28, CP29, CP30
+Puntos: 5
+Sprint previsto: 2
+Épica: E04
+Responsable: Ángel Javier Ureña Valenzuela",5,E04
