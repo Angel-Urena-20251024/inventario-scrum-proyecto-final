@@ -1,0 +1,25 @@
+test_bad_category_does_not_write (tests.test_inventory.InventoryTests.test_bad_category_does_not_write) ... ok
+test_bad_minimum_rejected (tests.test_inventory.InventoryTests.test_bad_minimum_rejected) ... ok
+test_concurrent_exits_cannot_make_negative_stock (tests.test_inventory.InventoryTests.test_concurrent_exits_cannot_make_negative_stock) ... ok
+test_create_preserves_category_minimum_and_initial_movement (tests.test_inventory.InventoryTests.test_create_preserves_category_minimum_and_initial_movement) ... ok
+test_csv_quotes_unicode_and_formula_neutralization (tests.test_inventory.InventoryTests.test_csv_quotes_unicode_and_formula_neutralization) ... ok
+test_delete_cascades_only_own_history (tests.test_inventory.InventoryTests.test_delete_cascades_only_own_history) ... ok
+test_edits_are_audited_and_retain_identifier (tests.test_inventory.InventoryTests.test_edits_are_audited_and_retain_identifier) ... ok
+test_empty_alerts (tests.test_inventory.InventoryTests.test_empty_alerts) ... ok
+test_empty_export_rejected (tests.test_inventory.InventoryTests.test_empty_export_rejected) ... ok
+test_filter_category_and_unicode_name (tests.test_inventory.InventoryTests.test_filter_category_and_unicode_name) ... ok
+test_insufficient_stock_rolls_back_movement (tests.test_inventory.InventoryTests.test_insufficient_stock_rolls_back_movement) ... ok
+test_invalid_movements_leave_stock (tests.test_inventory.InventoryTests.test_invalid_movements_leave_stock) ... ok
+test_low_stock_includes_equality (tests.test_inventory.InventoryTests.test_low_stock_includes_equality) ... ok
+test_move_entry_then_exit (tests.test_inventory.InventoryTests.test_move_entry_then_exit) ... ok
+test_move_upper_boundary (tests.test_inventory.InventoryTests.test_move_upper_boundary) ... ok
+test_reinitialize_keeps_data (tests.test_inventory.InventoryTests.test_reinitialize_keeps_data) ... ok
+test_zero_and_maximum_minimum_accepted (tests.test_inventory.InventoryTests.test_zero_and_maximum_minimum_accepted) ... ok
+test_zero_stock_boundary (tests.test_inventory.InventoryTests.test_zero_stock_boundary) ... ok
+test_connection_is_closed_after_commit (tests.test_storage.StorageTests.test_connection_is_closed_after_commit) ... ok
+test_failed_transaction_is_rolled_back_and_closed (tests.test_storage.StorageTests.test_failed_transaction_is_rolled_back_and_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.033s
+
+OK

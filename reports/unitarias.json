@@ -1,0 +1,92 @@
+{
+  "date_utc": "2026-12-02T23:40:18.998954+00:00",
+  "python": "3.12.16",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "total": 20,
+  "approved": 20,
+  "failures": 0,
+  "errors": 0,
+  "seconds": 0.0465,
+  "cases": [
+    {
+      "test": "tests.test_inventory.InventoryTests.test_bad_category_does_not_write",
+      "status": "APROBADO"
+    },
+    {
+      "test": "tests.test_inventory.InventoryTests.test_bad_minimum_rejected",
+      "status": "APROBADO"
+    },
+    {
+      "test": "tests.test_inventory.InventoryTests.test_concurrent_exits_cannot_make_negative_stock",
+      "status": "APROBADO"
+    },
+    {
+      "test": "tests.test_inventory.InventoryTests.test_create_preserves_category_minimum_and_initial_movement",
+      "status": "APROBADO"
+    },
+    {
+      "test": "tests.test_inventory.InventoryTests.test_csv_quotes_unicode_and_formula_neutralization",
+      "status": "APROBADO"
+    },
+    {
+      "test": "tests.test_inventory.InventoryTests.test_delete_cascades_only_own_history",
+      "status": "APROBADO"
+    },
+    {
+      "test": "tests.test_inventory.InventoryTests.test_edits_are_audited_and_retain_identifier",
+      "status": "APROBADO"
+    },
+    {
+      "test": "tests.test_inventory.InventoryTests.test_empty_alerts",
+      "status": "APROBADO"
+    },
+    {
+      "test": "tests.test_inventory.InventoryTests.test_empty_export_rejected",
+      "status": "APROBADO"
+    },
+    {
+      "test": "tests.test_inventory.InventoryTests.test_filter_category_and_unicode_name",
+      "status": "APROBADO"
+    },
+    {
+      "test": "tests.test_inventory.InventoryTests.test_insufficient_stock_rolls_back_movement",
+      "status": "APROBADO"
+    },
+    {
+      "test": "tests.test_inventory.InventoryTests.test_invalid_movements_leave_stock",
+      "status": "APROBADO"
+    },
+    {
+      "test": "tests.test_inventory.InventoryTests.test_low_stock_includes_equality",
+      "status": "APROBADO"
+    },
+    {
+      "test": "tests.test_inventory.InventoryTests.test_move_entry_then_exit",
+      "status": "APROBADO"
+    },
+    {
+      "test": "tests.test_inventory.InventoryTests.test_move_upper_boundary",
+      "status": "APROBADO"
+    },
+    {
+      "test": "tests.test_inventory.InventoryTests.test_reinitialize_keeps_data",
+      "status": "APROBADO"
+    },
+    {
+      "test": "tests.test_inventory.InventoryTests.test_zero_and_maximum_minimum_accepted",
+      "status": "APROBADO"
+    },
+    {
+      "test": "tests.test_inventory.InventoryTests.test_zero_stock_boundary",
+      "status": "APROBADO"
+    },
+    {
+      "test": "tests.test_storage.StorageTests.test_connection_is_closed_after_commit",
+      "status": "APROBADO"
+    },
+    {
+      "test": "tests.test_storage.StorageTests.test_failed_transaction_is_rolled_back_and_closed",
+      "status": "APROBADO"
+    }
+  ]
+}
