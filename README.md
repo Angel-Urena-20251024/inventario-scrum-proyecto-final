@@ -6,6 +6,15 @@ Proyecto académico individual de Programación III. Release 1.0: autenticación
 
 Requiere Python 3.12. El servidor usa solo la biblioteca estándar; Selenium 4.54.0 se utiliza para las pruebas.
 
+Primero descargar el repositorio con Git y entrar en su carpeta:
+
+```bash
+git clone https://github.com/Angel-Urena-20251024/inventario-scrum-proyecto-final.git
+cd inventario-scrum-proyecto-final
+```
+
+Después ejecutar los comandos correspondientes al sistema operativo.
+
 ### Windows (PowerShell)
 
 ```powershell
