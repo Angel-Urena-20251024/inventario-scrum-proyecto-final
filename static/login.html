@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Acceso · Inventario de productos</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="/static/login.js" defer></script>
+</head>
+<body>
+    <main class="login">
+        <header>
+            <small>PROYECTO FINAL · INVENTARIO 1.0</small>
+            <h1>Inventario de productos</h1>
+            <p>Inicia sesión para administrar el inventario.</p>
+        </header>
+
+        <section class="card">
+            <h2>Iniciar sesión</h2>
+
+            <form id="login-form" novalidate>
+                <label for="username">Usuario</label>
+                <input id="username" name="username"
+                       autocomplete="username" required
+                       minlength="5" maxlength="30">
+                <p class="help">Entre 5 y 30 caracteres.</p>
+
+                <label for="password">Contraseña</label>
+                <input id="password" name="password"
+                       type="password" autocomplete="current-password"
+                       required minlength="8" maxlength="64">
+                <p class="help">Entre 8 y 64 caracteres.</p>
+
+                <div id="login-notice" class="notice"
+                     role="status" aria-live="polite"></div>
+
+                <button id="login-submit">Entrar</button>
+            </form>
+        </section>
+
+        <p class="hint">
+            Acceso de demostración: <strong>admin</strong> /
+            <strong>Catalogo2026!</strong><br>
+            Aplicación individual para prácticas locales de automatización.
+        </p>
+    </main>
+</body>
+</html>

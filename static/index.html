@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Inventario de productos</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="/static/catalog.js" defer></script>
+</head>
+
+<body>
+    <main>
+        <header>
+            <small>PROYECTO FINAL · INVENTARIO 1.0</small>
+
+            <div class="heading">
+                <h1>Inventario de productos</h1>
+                <button id="logout" class="secondary">Cerrar sesión</button>
+            </div>
+
+            <p>Administra productos, precios y existencias en un solo lugar.</p>
+        </header>
+
+        <div id="notice" class="notice" role="status" aria-live="polite"></div>
+
+        <div class="layout">
+            <section class="card">
+                <h2 id="form-title">Nuevo producto</h2>
+
+                <form id="product-form" novalidate>
+                    <label for="name">Nombre</label>
+                    <input id="name" required maxlength="100" autocomplete="off">
+                    <p class="help">
+                        De 1 a 100 caracteres, sin contar espacios al inicio o al final.
+                    </p>
+
+                    <label for="price">Precio en RD$</label>
+                    <input id="price" type="number" required min="0" max="9999999" step="0.01">
+                    <p class="help">
+                        De 0 a 9,999,999; hasta dos decimales.
+                    </p>
+
+                    <label for="category">Categoría</label>
+<select id="category"><option>General</option><option>Papelería</option><option>Electrónica</option><option>Hogar</option></select>
+<label for="min-stock">Mínimo para reposición</label>
+<input id="min-stock" type="number" min="0" max="1000000" step="1" value="5" required>
+<label for="stock">Existencias</label>
+                    <input id="stock" type="number" required min="0" max="1000000" step="1">
+                    <p class="help">
+                        Número entero de 0 a 1,000,000.
+                    </p>
+
+                    <div class="buttons">
+                        <button id="save">Guardar producto</button>
+                        <button id="cancel" type="button" class="secondary" hidden>
+                            Cancelar
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="card">
+                <h2>Productos registrados</h2>
+
+                <form id="search" class="bar">
+                    <input id="query" aria-label="Buscar por nombre"
+                           placeholder="Buscar por nombre" maxlength="100">
+
+                    <button id="search-submit">Buscar</button>
+                    <button type="button" id="all" class="secondary">Todos</button>
+                </form>
+
+                <div class="inventory-toolbar">
+<label for="category-filter">Filtrar categoría</label>
+<select id="category-filter"><option value="">Todas</option><option>General</option><option>Papelería</option><option>Electrónica</option><option>Hogar</option></select>
+<button type="button" id="low-stock" class="secondary" aria-pressed="false">Existencias bajas</button>
+<button type="button" id="export" class="secondary">Exportar CSV</button>
+</div>
+<div class="scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Producto</th>
+                                <th scope="col">Categoría</th><th scope="col">Precio</th>
+                                <th scope="col">Existencias</th>
+                                <th scope="col">Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="rows"></tbody>
+                    </table>
+                </div>
+
+                <p id="count" aria-live="polite"></p>
+<details id="export-result" hidden><summary>Vista previa del CSV generado</summary><pre id="export-preview"></pre></details>
+            </section>
+        </div>
+
+        <section class="card history"><h2>Últimos movimientos</h2><p>Entradas positivas y salidas negativas. Se muestran hasta cien movimientos de productos vigentes.</p><div id="history" aria-live="polite">Sin movimientos registrados.</div></section>
+<p class="status">
+            Los datos se conservan localmente en SQLite.
+            Los importes están expresados en pesos dominicanos.
+        </p>
+    </main>
+
+    <dialog id="delete-dialog" aria-labelledby="delete-title">
+        <h2 id="delete-title">Eliminar producto</h2>
+
+        <p>¿Quieres eliminar «<strong id="delete-name"></strong>»?</p>
+        <p>Esta operación no se puede deshacer.</p>
+
+        <div class="buttons">
+            <button id="delete-cancel" class="secondary">Cancelar</button>
+            <button id="delete-confirm" class="danger">Eliminar</button>
+        </div>
+    </dialog>
+<dialog id="movement-dialog" aria-labelledby="movement-title">
+<h2 id="movement-title">Movimiento de inventario</h2><p id="movement-name"></p>
+<form id="movement-form" novalidate>
+<label for="delta">Cantidad: positiva para entrada, negativa para salida</label><input id="delta" type="number" step="1" required>
+<label for="reason">Motivo</label><input id="reason" maxlength="120" required>
+<p id="movement-notice" class="notice" role="status"></p>
+<div class="buttons"><button id="movement-save">Registrar movimiento</button><button type="button" id="movement-cancel" class="secondary">Cancelar</button></div>
+</form></dialog>
+</body>
+</html>
